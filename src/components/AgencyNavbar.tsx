@@ -157,13 +157,6 @@ export default function AgencyNavbar() {
 
         setActiveSection(current);
 
-        // REAL-TIME URL UPDATE IN ADDRESS BAR: Clean slashes only, preserving base path
-        const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-        const targetUrl = current === 'home' ? (basePath ? `${basePath}/` : '/') : (basePath ? `${basePath}/${current}` : `/${current}`);
-        if (window.location.pathname !== targetUrl && (!window.location.hash || window.location.hash !== '#admin')) {
-          window.history.replaceState({ page: current }, '', targetUrl);
-        }
-
         ticking = false;
       });
     };
@@ -175,16 +168,9 @@ export default function AgencyNavbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Unified Handler: Smooth scroll to any section (including Contact) with clean URL
+  // Unified Handler: Smooth scroll to any section without mutating static subpaths
   const handleItemClick = (page: string) => {
     const targetElementId = page === 'projects' ? (document.getElementById('projects') ? 'projects' : 'websites') : page;
-    const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-    const targetUrl = page === 'home' ? (basePath ? `${basePath}/` : '/') : (basePath ? `${basePath}/${page}` : `/${page}`);
-
-    // Push clean URL to browser address bar (NO # HASHTAGS)
-    if (window.location.pathname !== targetUrl && (!window.location.hash || window.location.hash !== '#admin')) {
-      window.history.pushState({ page }, '', targetUrl);
-    }
 
     if (page === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -1,17 +1,12 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
 import SpiderCursorCanvas from './components/SpiderCursorCanvas';
 import MouseSpotlight from './components/MouseSpotlight';
 import AgencyNavbar from './components/AgencyNavbar';
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ProjectsPage from './pages/ProjectsPage';
-import SkillsPage from './pages/SkillsPage';
-import ExperiencePage from './pages/ExperiencePage';
-import BlogPage from './pages/BlogPage';
-import ContactPage from './pages/ContactPage';
-import AdminDashboard from './components/admin/AdminDashboard';
 import { Lock } from 'lucide-react';
+
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 
 function AdminTriggerButton() {
   const { openAdmin } = usePortfolio();
@@ -29,16 +24,17 @@ function AdminTriggerButton() {
 }
 
 function MainPortfolio() {
+  const { isAdminOpen } = usePortfolio();
+
   return (
     <div className="min-h-screen bg-[#050505] dark:bg-[#050505] light:bg-[#f8fafc] text-white dark:text-white light:text-zinc-900 selection:bg-crimson selection:text-white font-sans relative overflow-x-hidden transition-colors duration-300">
-      
-      {/* Meowish Generative Spider Cursor Animation (Crawling tendrils in red glow) */}
+      {/* Generative Spider Cursor Animation */}
       <SpiderCursorCanvas />
 
-      {/* Interactive Cursor Lighting Spotlight (red glow on cursor movement) */}
+      {/* Interactive Cursor Lighting Spotlight */}
       <MouseSpotlight />
 
-      {/* Floating VisionOS Glass Navigation Header with Real-Time Clean URL Scroll-Spy */}
+      {/* Floating Glass Navigation Header with Scroll-Spy */}
       <AgencyNavbar />
 
       {/* Continuous Executive Portfolio Flow */}
@@ -46,12 +42,15 @@ function MainPortfolio() {
         <HomePage />
       </main>
 
-      {/* Discrete Admin Console Floating Trigger (also accessible via Ctrl+Shift+A or #admin) */}
+      {/* Discrete Admin Console Floating Trigger (Ctrl+Shift+A) */}
       <AdminTriggerButton />
 
-      {/* Full-Screen Admin Command Console */}
-      <AdminDashboard />
-
+      {/* Lazy-loaded Admin Command Console (only downloaded when opened) */}
+      {isAdminOpen && (
+        <Suspense fallback={null}>
+          <AdminDashboard />
+        </Suspense>
+      )}
     </div>
   );
 }

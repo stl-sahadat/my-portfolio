@@ -558,7 +558,7 @@ export default function SkillsSection() {
                       <text
                         x={kw.x}
                         y={kw.y}
-                        textAnchor={cat.anchorAlign}
+                        textAnchor={cat.anchorAlign as 'start' | 'middle' | 'end' | 'inherit'}
                         fill={isFull ? '#86efac' : '#d4d4d8'}
                         fontSize="11"
                         fontFamily="ui-monospace, monospace"

@@ -4,7 +4,15 @@ import React from 'react';
  * LaserBadge: High-voltage animated border-beam capsule with continuous neon aura
  * Exactly matches the Hero Section's top badge lighting (Screenshot 2).
  */
-export default function LaserBadge({ text, icon: Icon, className = '' }) {
+export default function LaserBadge({
+  text,
+  icon: Icon,
+  className = '',
+}: {
+  text: string;
+  icon?: React.ElementType;
+  className?: string;
+}) {
   return (
     <div className={`relative inline-flex items-center group cursor-default select-none ${className}`}>
       {/* 1. Subtle Cyber Crimson Atmospheric Backlight Glow */}

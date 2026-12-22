@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { withBase } from '../../utils/assetUrl';
+import ConfirmActionModal from '../ConfirmActionModal';
 import {
   Lock,
   Unlock,
@@ -49,7 +50,17 @@ export default function AdminDashboard() {
   // Authentication State
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState(false);
+  const [authErrorMessage, setAuthErrorMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [noticeMessage, setNoticeMessage] = useState('');
+  const [pendingConfirm, setPendingConfirm] = useState<null | {
+    tone: 'emerald' | 'rose';
+    title: string;
+    description: string;
+    itemLabel?: string;
+    confirmText: string;
+    action: () => void;
+  }>(null);
 
   // Active Tab
   const [activeTab, setActiveTab] = useState('analytics');
@@ -94,7 +105,7 @@ export default function AdminDashboard() {
   const [personalForm, setPersonalForm] = useState(() => ({
     ...data.personal,
     avatarImage: data.personal?.avatarImage || '/sahadat-avatar.jpg',
-    portraitImage: data.personal?.portraitImage || '/sahadat-portrait-full.png',
+    portraitImage: data.personal?.portraitImage || '/sahadat-portrait-full.webp',
     facebook: data.personal?.facebook || 'https://facebook.com/stl.sahadat',
     twitter: data.personal?.twitter || 'https://x.com/stl_sahadat',
     instagram: data.personal?.instagram || 'https://www.instagram.com/stlsahadat/?hl=en',
@@ -109,7 +120,8 @@ export default function AdminDashboard() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      alert('Selected image is larger than 5MB. Please choose a smaller image.');
+      setNoticeMessage('Selected image is larger than 5MB. Please choose a smaller image.');
+      setTimeout(() => setNoticeMessage(''), 4000);
       return;
     }
     const reader = new FileReader();
@@ -142,12 +154,14 @@ export default function AdminDashboard() {
   // Handle Login via Secure Backend API
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = await loginAdmin(passwordInput);
-    if (success) {
+    const res = await loginAdmin(passwordInput);
+    if (res.success) {
       setAuthError(false);
+      setAuthErrorMessage('');
       setPasswordInput('');
     } else {
       setAuthError(true);
+      setAuthErrorMessage(res.message || 'Invalid Access Key. Access Denied.');
     }
   };
 
@@ -185,37 +199,72 @@ export default function AdminDashboard() {
 
   const handleAddNewProject = (e) => {
     e.preventDefault();
-    if (!newProject.title) return;
+    if (!newProject.title.trim()) return;
     const projectToAdd = {
       ...newProject,
+      title: newProject.title.trim(),
       tags: typeof newProject.tags === 'string'
         ? newProject.tags.split(',').map((t) => t.trim()).filter(Boolean)
         : newProject.tags,
     };
-    const updated = [...projectsList, projectToAdd];
-    setProjectsList(updated);
-    updateSection('projects', updated);
-    setIsAddingProject(false);
-    setNewProject({
-      id: `0${updated.length + 1}`,
-      title: '',
-      category: '',
-      description: '',
-      tags: '',
-      demoUrl: '',
-      githubUrl: '',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+    setPendingConfirm({
+      tone: 'emerald',
+      title: 'Add New Project',
+      description: 'Confirm adding this project to your portfolio list.',
+      itemLabel: projectToAdd.title,
+      confirmText: 'Add Project',
+      action: () => {
+        const updated = [...projectsList, projectToAdd];
+        setProjectsList(updated);
+        updateSection('projects', updated);
+        setIsAddingProject(false);
+        setNewProject({
+          id: `0${updated.length + 1}`,
+          title: '',
+          category: '',
+          description: '',
+          tags: '',
+          demoUrl: '',
+          githubUrl: '',
+          image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+        });
+        setPendingConfirm(null);
+        triggerSaveNotification();
+      },
     });
-    triggerSaveNotification();
   };
 
   const handleDeleteProject = (idx) => {
-    if (window.confirm('Are you sure you want to delete this project?')) {
-      const updated = projectsList.filter((_, i) => i !== idx);
-      setProjectsList(updated);
-      updateSection('projects', updated);
-      triggerSaveNotification();
-    }
+    const target = projectsList[idx];
+    setPendingConfirm({
+      tone: 'rose',
+      title: 'Delete Project',
+      description: 'Are you sure you want to remove this project from your local portfolio data?',
+      itemLabel: target?.title || `Project #${idx + 1}`,
+      confirmText: 'Delete Project',
+      action: () => {
+        const updated = projectsList.filter((_, i) => i !== idx);
+        setProjectsList(updated);
+        updateSection('projects', updated);
+        setPendingConfirm(null);
+        triggerSaveNotification();
+      },
+    });
+  };
+
+  const handleRequestResetDefaults = () => {
+    setPendingConfirm({
+      tone: 'rose',
+      title: 'Restore Default Content',
+      description: 'This will reset all local edits and visual settings back to original defaults.',
+      itemLabel: 'All portfolio sections & visual settings',
+      confirmText: 'Restore Defaults',
+      action: () => {
+        resetToDefaults();
+        setPendingConfirm(null);
+        triggerSaveNotification();
+      },
+    });
   };
 
   // Download Config as JSON/File
@@ -298,9 +347,9 @@ export default function AdminDashboard() {
               </div>
 
               {authError && (
-                <div className="flex items-center gap-1.5 mt-2 text-xs font-mono text-red-400">
-                  <ShieldAlert size={14} />
-                  <span>Invalid Access Key. Access Denied.</span>
+                <div className="flex items-start gap-1.5 mt-2 text-xs font-mono text-red-400">
+                  <ShieldAlert size={14} className="shrink-0 mt-0.5" />
+                  <span>{authErrorMessage || 'Invalid Access Key. Access Denied.'}</span>
                 </div>
               )}
             </div>
@@ -453,7 +502,7 @@ export default function AdminDashboard() {
             </button>
 
             <button
-              onClick={resetToDefaults}
+              onClick={handleRequestResetDefaults}
               className="w-full py-2 text-[10px] font-mono text-zinc-500 hover:text-red-400 transition-colors uppercase tracking-wider text-center"
             >
               Restore Defaults
@@ -1107,7 +1156,7 @@ export default function AdminDashboard() {
                         </label>
                         <button
                           type="button"
-                          onClick={() => setPersonalForm({ ...personalForm, portraitImage: '/sahadat-portrait-full.png' })}
+                          onClick={() => setPersonalForm({ ...personalForm, portraitImage: '/sahadat-portrait-full.webp' })}
                           className="text-[10px] font-mono text-zinc-400 hover:text-crimson flex items-center gap-1 transition-colors"
                           title="Reset to default image"
                         >
@@ -1120,7 +1169,7 @@ export default function AdminDashboard() {
                       <div className="flex items-center gap-4 py-2">
                         <div className="w-14 h-16 rounded-xl overflow-hidden bg-black/80 border border-white/10 flex items-end justify-center shrink-0 relative">
                           <img
-                            src={withBase(personalForm.portraitImage || '/sahadat-portrait-full.png')}
+                            src={withBase(personalForm.portraitImage || '/sahadat-portrait-full.webp')}
                             alt="Portrait Preview"
                             className="w-full h-full object-contain object-bottom"
                           />
@@ -1153,7 +1202,7 @@ export default function AdminDashboard() {
                           type="text"
                           value={personalForm.portraitImage || ''}
                           onChange={(e) => setPersonalForm({ ...personalForm, portraitImage: e.target.value })}
-                          placeholder="/sahadat-portrait-full.png or https://..."
+                          placeholder="/sahadat-portrait-full.webp or https://..."
                           className="w-full px-3 py-1.5 rounded-lg bg-black/60 border border-white/15 focus:border-crimson text-xs font-mono text-white outline-none"
                         />
                       </div>
@@ -1471,6 +1520,23 @@ export default function AdminDashboard() {
 
         </main>
       </div>
+
+      {noticeMessage && (
+        <div className="fixed bottom-6 right-6 z-[10060] px-4 py-3 rounded-xl border border-rose-500/40 bg-[#1a0b10] text-rose-300 text-xs font-mono shadow-xl">
+          {noticeMessage}
+        </div>
+      )}
+
+      <ConfirmActionModal
+        open={Boolean(pendingConfirm)}
+        tone={pendingConfirm?.tone || 'emerald'}
+        title={pendingConfirm?.title || ''}
+        description={pendingConfirm?.description || ''}
+        itemLabel={pendingConfirm?.itemLabel}
+        confirmText={pendingConfirm?.confirmText}
+        onConfirm={() => pendingConfirm?.action()}
+        onCancel={() => setPendingConfirm(null)}
+      />
 
     </div>
   );

@@ -15,7 +15,7 @@ export const portfolioData = {
       { number: "24/7", label: "AUTONOMOUS AGENTS" },
     ],
     avatarImage: "/sahadat-avatar.jpg",
-    portraitImage: "/sahadat-portrait-full.png",
+    portraitImage: "/sahadat-portrait-full.webp",
     email: "sahadat.info01@gmail.com",
     phone: "+880 1944-576159",
     location: "Barura, Cumilla, Chattogram, Bangladesh • Open to Remote Worldwide",

@@ -328,7 +328,10 @@ export default function AgencyHero() {
             {/* 8. Single Focused Primary Action Button (Matching Let's Talk 3D Gem Style) */}
             <div className="flex items-center mb-2">
               <GemActionButton
-                href="#projects"
+                onClick={() => {
+                  const el = document.getElementById('projects') || document.getElementById('websites');
+                  el?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 icon="work"
                 size="lg"
               >
@@ -348,12 +351,12 @@ export default function AgencyHero() {
             {/* Sahadat vai's Portrait Cutout with Seamless Bottom Gradient Dissolve */}
             <div className="relative w-full max-w-[440px] 2xl:max-w-[540px] flex justify-center items-end">
               <img
-                src={withBase(personal.portraitImage || '/sahadat-portrait-full.png')}
+                src={withBase(personal.portraitImage || '/sahadat-portrait-full.webp')}
                 onError={(e) => {
-                  const fallback = withBase('/myphoto-clean.png');
-                  if ((e.target as HTMLImageElement).src !== fallback) {
-                    (e.target as HTMLImageElement).src = fallback;
-                  }
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) return;
+                  img.dataset.fallbackApplied = '1';
+                  img.src = withBase('/myphoto-clean.webp');
                 }}
                 alt={personal.name || "Md Sahadat Hossain"}
                 className="w-full h-auto max-h-[570px] 2xl:max-h-[700px] object-contain object-bottom transition-all duration-700 hover:scale-[1.015]"

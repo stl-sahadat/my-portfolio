@@ -14,7 +14,6 @@ import ScrollReveal from './ScrollReveal';
 import CurvedCylinderShowcase from './CurvedCylinderShowcase';
 import FanningCardsShowcase from './FanningCardsShowcase';
 import VerticalCurvedCardsShowcase from './VerticalCurvedCardsShowcase';
-import AIAutomationPortalShowcase from './AIAutomationPortalShowcase';
 import GemActionButton from './GemActionButton';
 import CyberTechPill from './CyberTechPill';
 
@@ -49,6 +48,12 @@ export default function SelectedProjects({
   customSubtitle,
   sectionId = 'projects',
   hideTabs = false,
+}: {
+  initialCategory?: string;
+  customTitle?: React.ReactNode;
+  customSubtitle?: React.ReactNode;
+  sectionId?: string;
+  hideTabs?: boolean;
 }) {
   const { data, trackEvent } = usePortfolio();
   const rawProjects = data.projects && data.projects.length > 0 ? data.projects : [];
@@ -101,7 +106,7 @@ export default function SelectedProjects({
         title: p.title || 'UNTITLED PROJECT',
         badge: p.badge || 'PRODUCTION',
         category: p.category || 'AI ARCHITECTURE & SOFTWARE',
-        categoryType: catType,
+        categoryType: p.categoryKey || catType,
         description: p.description || 'Enterprise production software engineered for speed, scale, and resilience.',
         tags: Array.isArray(p.tags)
           ? p.tags
@@ -338,7 +343,6 @@ export default function SelectedProjects({
                 activeIdx={activeIdx}
                 onActiveChange={handleActiveChange}
                 onPauseChange={(paused) => setIsPaused(paused)}
-                onProjectClick={null}
               />
             ) : activeCategory === 'automations' ? (
               <VerticalCurvedCardsShowcase
@@ -459,7 +463,9 @@ export default function SelectedProjects({
                   icon="github"
                   size="md"
                 >
-                  GITHUB REPO
+                  {currentProject?.githubUrl.replace(/\/$/, '') === 'https://github.com/stl-sahadat'
+                    ? 'VIEW GITHUB'
+                    : 'GITHUB REPO'}
                 </GemActionButton>
               )}
             </div>
@@ -494,7 +500,7 @@ export default function SelectedProjects({
 
               <div className="animate-tech-marquee flex items-center gap-3 sm:gap-4 py-1.5 [animation-duration:85s]">
                 {[...allKeywords, ...allKeywords].map((keyword, kIdx) => (
-                  <CyberTechPill key={`${keyword}-${kIdx}`} name={keyword} />
+                  <CyberTechPill key={`${keyword}-${kIdx}`} name={String(keyword)} />
                 ))}
               </div>
             </div>

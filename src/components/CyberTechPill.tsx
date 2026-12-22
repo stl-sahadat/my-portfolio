@@ -88,7 +88,7 @@ export function getTechColorConfig(name) {
   return COLOR_PRESETS[Math.abs(hash) % COLOR_PRESETS.length];
 }
 
-export default function CyberTechPill({ name, config }) {
+export default function CyberTechPill({ name, config }: { name: string; config?: { accent: string; spectrum: string; glowColor: string } }) {
   const [isHovered, setIsHovered] = useState(false);
   const theme = config || getTechColorConfig(name);
 

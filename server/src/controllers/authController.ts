@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -5,18 +6,41 @@ import { Admin } from '../models/Admin';
 import { isDBConnected } from '../config/db';
 import { AuthRequest } from '../middlewares/authMiddleware';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_jwt_key_sahadat_portfolio_2026_xyz';
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 16) {
+    throw new Error('JWT_SECRET environment variable must be set (minimum 16 characters).');
+  }
+  return secret;
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 export const loginAdmin = async (req: Request, res: Response): Promise<void> => {
   try {
     const { username, password } = req.body;
 
-    if (!password) {
+    if (!password || typeof password !== 'string') {
       res.status(400).json({ success: false, message: 'Password is required' });
       return;
     }
 
+    let jwtSecret: string;
+    try {
+      jwtSecret = getJwtSecret();
+    } catch (cfgErr) {
+      console.error('[AuthController] Misconfiguration:', (cfgErr as Error).message);
+      res.status(500).json({ success: false, message: 'Server authentication is not configured.' });
+      return;
+    }
+
     const adminUser = username ? String(username).trim().toLowerCase() : 'sahadat';
+    const configuredAdminPass = process.env.ADMIN_PASSWORD || '';
 
     // 1. If DB is connected, use MongoDB + Bcrypt verification
     if (isDBConnected()) {
@@ -24,21 +48,29 @@ export const loginAdmin = async (req: Request, res: Response): Promise<void> => 
         $or: [{ username: adminUser }, { email: adminUser }],
       });
 
-      // Initialize admin if first time
+      // Initialize admin if first time (only when ADMIN_PASSWORD env var is explicitly configured)
       if (!admin) {
-        if (password === '440055') {
+        if (!configuredAdminPass) {
+          res.status(503).json({
+            success: false,
+            message: 'Admin account not initialized. Set ADMIN_PASSWORD in server environment.',
+          });
+          return;
+        }
+
+        if (safeEqual(password, configuredAdminPass)) {
           const salt = await bcrypt.genSalt(10);
-          const hashedPassword = await bcrypt.hash('440055', salt);
+          const hashedPassword = await bcrypt.hash(configuredAdminPass, salt);
 
           admin = await Admin.create({
-            username: 'sahadat',
-            email: 'sahadat.info01@gmail.com',
+            username: process.env.ADMIN_USERNAME || 'sahadat',
+            email: process.env.ADMIN_NOTIFICATION_EMAIL || 'sahadat.info01@gmail.com',
             passwordHash: hashedPassword,
           });
 
           const token = jwt.sign(
             { userId: admin._id, username: admin.username },
-            JWT_SECRET,
+            jwtSecret,
             { expiresIn: '7d' }
           );
 
@@ -49,10 +81,10 @@ export const loginAdmin = async (req: Request, res: Response): Promise<void> => 
             user: { username: admin.username, email: admin.email },
           });
           return;
-        } else {
-          res.status(401).json({ success: false, message: 'Invalid credentials' });
-          return;
         }
+
+        res.status(401).json({ success: false, message: 'Invalid credentials' });
+        return;
       }
 
       // Verify bcrypt password
@@ -64,7 +96,7 @@ export const loginAdmin = async (req: Request, res: Response): Promise<void> => 
 
       const token = jwt.sign(
         { userId: admin._id, username: admin.username },
-        JWT_SECRET,
+        jwtSecret,
         { expiresIn: '7d' }
       );
 
@@ -77,21 +109,29 @@ export const loginAdmin = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    // 2. Offline / local fallback when DB connection is pending
-    if (password === '440055') {
+    // 2. Database offline: only allow login if ADMIN_PASSWORD env var is explicitly set
+    if (!configuredAdminPass) {
+      res.status(503).json({
+        success: false,
+        message: 'Database offline and ADMIN_PASSWORD is not configured.',
+      });
+      return;
+    }
+
+    if (safeEqual(password, configuredAdminPass)) {
       const token = jwt.sign(
-        { userId: 'admin-master', username: 'sahadat' },
-        JWT_SECRET,
+        { userId: 'admin-env', username: process.env.ADMIN_USERNAME || 'sahadat' },
+        jwtSecret,
         { expiresIn: '7d' }
       );
 
       res.status(200).json({
         success: true,
-        message: 'Admin authenticated successfully (Fallback mode)',
+        message: 'Admin authenticated successfully',
         token,
         user: {
-          username: 'sahadat',
-          email: 'sahadat.info01@gmail.com',
+          username: process.env.ADMIN_USERNAME || 'sahadat',
+          email: process.env.ADMIN_NOTIFICATION_EMAIL || 'sahadat.info01@gmail.com',
         },
       });
       return;

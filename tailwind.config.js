@@ -21,9 +21,8 @@ export default {
       },
       fontFamily: {
         bebas: ['"Bebas Neue"', 'sans-serif'],
-        script: ['Caveat', 'cursive'],
-        signature: ['"Alex Brush"', '"Great Vibes"', 'cursive'],
-        syne: ['Syne', 'sans-serif'],
+        script: ['"Alex Brush"', 'cursive'],
+        signature: ['"Alex Brush"', 'cursive'],
         grotesk: ['Space Grotesk', 'sans-serif'],
         outfit: ['Outfit', 'sans-serif'],
         jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],

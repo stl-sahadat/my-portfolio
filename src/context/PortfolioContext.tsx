@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { portfolioData as initialPortfolioData } from '../data/portfolioData';
 
 const PortfolioContext = createContext(null);
@@ -112,7 +112,7 @@ export function PortfolioProvider({ children }) {
     return sessionStorage.getItem('sahadat_admin_auth') === 'true';
   });
 
-  // 5. Multi-Page Client Routing State (HTML5 History API - NO HASHTAGS)
+  // 5. Section Navigation State (no 404-prone subpath mutations on static GitHub Pages)
   const getCleanBase = () => {
     const base = import.meta.env.BASE_URL || '/';
     return base.endsWith('/') ? base.slice(0, -1) : base;
@@ -127,21 +127,6 @@ export function PortfolioProvider({ children }) {
       pathname = pathname.slice(base.length);
     }
 
-    // 1. If an old hashtag is present in the URL, immediately sanitize it into a clean URL
-    if (window.location.hash) {
-      const cleanHash = window.location.hash.toLowerCase().replace(/^#\/?/, '').split('?')[0].split('/')[0];
-      if (['about', 'projects', 'skills', 'experience', 'blog', 'contact'].includes(cleanHash)) {
-        const targetUrl = base ? `${base}/${cleanHash}` : `/${cleanHash}`;
-        window.history.replaceState({ page: cleanHash }, '', targetUrl);
-        return cleanHash;
-      } else if (cleanHash !== 'admin') {
-        const targetUrl = base ? `${base}/` : '/';
-        window.history.replaceState({ page: 'home' }, '', targetUrl);
-        return 'home';
-      }
-    }
-
-    // 2. Read clean pathname (e.g. /projects, /about, /skills)
     const path = pathname.replace(/^\/+/, '').split('/')[0];
     if (['about', 'projects', 'skills', 'experience', 'blog', 'contact'].includes(path)) {
       return path;
@@ -149,26 +134,19 @@ export function PortfolioProvider({ children }) {
     return 'home';
   };
 
-  const [currentPage, setCurrentPage] = useState(() => {
-    return getPageFromUrl();
-  });
+  const [currentPage, setCurrentPage] = useState(() => getPageFromUrl());
 
   const navigateToPage = (pageName: string) => {
     const page = (pageName || 'home').toLowerCase();
     setCurrentPage(page);
-    const base = getCleanBase();
-    const targetUrl = page === 'home' ? (base ? `${base}/` : '/') : (base ? `${base}/${page}` : `/${page}`);
-
-    // Push clean URL to browser address bar (NO # HASHTAGS)
-    if (window.location.pathname !== targetUrl || window.location.hash) {
-      window.history.pushState({ page }, '', targetUrl);
-    }
 
     if (page === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       const targetId = page === 'projects' ? 'projects' : page;
-      const el = document.getElementById(targetId) || (page === 'projects' ? document.getElementById('websites') : null);
+      const el =
+        document.getElementById(targetId) ||
+        (page === 'projects' ? document.getElementById('websites') : null);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
@@ -176,44 +154,19 @@ export function PortfolioProvider({ children }) {
   };
 
   useEffect(() => {
-    // Sanitize any lingering hash on initial mount
-    if (window.location.hash && window.location.hash !== '#admin') {
-      const base = getCleanBase();
-      const cleanHash = window.location.hash.toLowerCase().replace(/^#\/?/, '').split('?')[0].split('/')[0];
-      const targetUrl = ['about', 'projects', 'skills', 'experience', 'blog', 'contact'].includes(cleanHash)
-        ? (base ? `${base}/${cleanHash}` : `/${cleanHash}`)
-        : (base ? `${base}/` : '/');
-      window.history.replaceState({ page: cleanHash || 'home' }, '', targetUrl);
-    }
-
-    // On initial mount, if URL has a section (e.g. /about, /projects), scroll to it smoothly
+    // On initial mount, if URL arrived with a section path, scroll to it smoothly
     const initialPage = getPageFromUrl();
     if (initialPage && initialPage !== 'home') {
       setTimeout(() => {
         const targetId = initialPage === 'projects' ? 'projects' : initialPage;
-        const el = document.getElementById(targetId) || (initialPage === 'projects' ? document.getElementById('websites') : null);
+        const el =
+          document.getElementById(targetId) ||
+          (initialPage === 'projects' ? document.getElementById('websites') : null);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
       }, 200);
     }
-
-    const handlePopState = () => {
-      const page = getPageFromUrl();
-      setCurrentPage(page);
-      if (page === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        const targetId = page === 'projects' ? 'projects' : page;
-        const el = document.getElementById(targetId) || (page === 'projects' ? document.getElementById('websites') : null);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   // Sync Data to localStorage on change
@@ -243,9 +196,14 @@ export function PortfolioProvider({ children }) {
     }
   }, [visualSettings]);
 
-  // Track session timer and visitor stats
+  // Track session timer and visitor stats without triggering root re-renders every 5s
+  const sessionStartRef = useRef<number>(Date.now());
+  const analyticsRef = useRef(analytics);
   useEffect(() => {
-    // Determine device
+    analyticsRef.current = analytics;
+  }, [analytics]);
+
+  useEffect(() => {
     const width = window.innerWidth;
     const device = width < 768 ? 'mobile' : width < 1024 ? 'tablet' : 'desktop';
 
@@ -265,28 +223,44 @@ export function PortfolioProvider({ children }) {
       return updated;
     });
 
-    // Time spent tracking
-    const interval = setInterval(() => {
-      setAnalytics((prev) => {
-        const nextTime = (prev.totalTimeSpentSeconds || 0) + 5;
-        const updated = { ...prev, totalTimeSpentSeconds: nextTime };
-        try {
-          localStorage.setItem(STORAGE_KEY_ANALYTICS, JSON.stringify(updated));
-        } catch (e) {}
-        return updated;
-      });
-    }, 5000);
+    const flushSessionTime = () => {
+      const elapsedSec = Math.floor((Date.now() - sessionStartRef.current) / 1000);
+      if (elapsedSec <= 0) return;
+      sessionStartRef.current = Date.now();
+      const latest = analyticsRef.current;
+      const updated = {
+        ...latest,
+        totalTimeSpentSeconds: (latest.totalTimeSpentSeconds || 0) + elapsedSec,
+      };
+      analyticsRef.current = updated;
+      try {
+        localStorage.setItem(STORAGE_KEY_ANALYTICS, JSON.stringify(updated));
+      } catch (e) {}
+    };
 
-    return () => clearInterval(interval);
+    window.addEventListener('pagehide', flushSessionTime);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushSessionTime();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      flushSessionTime();
+      window.removeEventListener('pagehide', flushSessionTime);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, []);
 
-  // Listen for hash/route change (#admin or /admin)
+  // Listen for route change (#admin, /admin, or /my-portfolio/admin)
   useEffect(() => {
     const checkRoute = () => {
+      const base = getCleanBase().toLowerCase();
+      const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
       const isRoute =
         window.location.hash === '#admin' ||
-        window.location.pathname === '/admin' ||
-        window.location.search.includes('admin');
+        path === '/admin' ||
+        (base && path === `${base}/admin`) ||
+        new URLSearchParams(window.location.search).has('admin');
       if (isRoute) {
         setIsAdminOpen(true);
       }
@@ -361,42 +335,55 @@ export function PortfolioProvider({ children }) {
     }));
   };
 
-  // Reset to Factory Default
+  // Reset to Factory Default (caller must confirm via ConfirmActionModal)
   const resetToDefaults = () => {
-    if (window.confirm('Are you sure you want to restore original default portfolio content?')) {
-      setData(initialPortfolioData);
-      setVisualSettings(DEFAULT_VISUAL_SETTINGS);
-      localStorage.removeItem(STORAGE_KEY_DATA);
-      localStorage.removeItem(STORAGE_KEY_VISUALS);
-    }
+    setData(initialPortfolioData);
+    setVisualSettings(DEFAULT_VISUAL_SETTINGS);
+    localStorage.removeItem(STORAGE_KEY_DATA);
+    localStorage.removeItem(STORAGE_KEY_VISUALS);
   };
 
-  // Authenticate Admin via Secure Backend API (Bcrypt + JWT)
-  const loginAdmin = async (password: string) => {
+  // Authenticate Admin strictly via Backend API (no client-side hardcoded password)
+  const loginAdmin = async (password: string): Promise<{ success: boolean; message: string }> => {
+    const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    if (!apiBase && !isLocalHost) {
+      return {
+        success: false,
+        message: 'Admin backend API is not configured on this static deployment (set VITE_API_URL).',
+      };
+    }
+
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(`${apiBase}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => null);
+        return {
+          success: false,
+          message: errBody?.message || 'Invalid credentials or backend unavailable.',
+        };
+      }
       const result = await res.json();
       if (result.success && result.token) {
         setIsAuthenticated(true);
         sessionStorage.setItem('sahadat_admin_auth', 'true');
         sessionStorage.setItem('sahadat_admin_jwt', result.token);
-        return true;
+        return { success: true, message: 'Authenticated successfully.' };
       }
-    } catch (e) {
-      console.warn('[Admin Auth] Backend login fallback to master key:', e);
+      return { success: false, message: result?.message || 'Invalid credentials.' };
+    } catch {
+      return {
+        success: false,
+        message: 'Could not reach authentication server. Start the backend API to log in.',
+      };
     }
-
-    // Direct fallback for local development if server is transitioning
-    if (password === '440055') {
-      setIsAuthenticated(true);
-      sessionStorage.setItem('sahadat_admin_auth', 'true');
-      return true;
-    }
-    return false;
   };
 
   const logoutAdmin = () => {

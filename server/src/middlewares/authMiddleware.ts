@@ -24,7 +24,14 @@ export const verifyAdminToken = (
     }
 
     const token = authHeader.split(' ')[1];
-    const secret = process.env.JWT_SECRET || 'super_secret_jwt_key_sahadat_portfolio_2026_xyz';
+    const secret = process.env.JWT_SECRET;
+    if (!secret || secret.length < 16) {
+      res.status(500).json({
+        success: false,
+        message: 'Server authentication is not configured.',
+      });
+      return;
+    }
 
     const decoded = jwt.verify(token, secret) as { userId: string; username: string };
     req.user = decoded;

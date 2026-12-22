@@ -1,17 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Sacramento&family=Allura&family=Great+Vibes&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer utilities {
   .font-signature {
-    font-family: 'Alex Brush', 'Sacramento', 'Allura', cursive !important;
+    font-family: 'Alex Brush', cursive !important;
   }
 }
 
 .font-signature {
-  font-family: 'Alex Brush', 'Sacramento', 'Allura', cursive !important;
+  font-family: 'Alex Brush', cursive !important;
 }
 
 @layer base {

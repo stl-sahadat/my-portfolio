@@ -26,7 +26,7 @@ function VisionOS3DAppIcon({
   icon: Icon,
   variant = 'emerald',
 }: {
-  icon: React.ComponentType<{ size?: number; className?: string; style?: React.CSSProperties }>;
+  icon: React.ElementType;
   variant?: 'emerald' | 'crimson' | 'amber';
 }) {
   const configs = {
@@ -102,6 +102,7 @@ export default function EditorialFooter() {
   const [clientMessage, setClientMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
 
   const predefinedTopics = [
     'Autonomous AI Agents',
@@ -110,7 +111,7 @@ export default function EditorialFooter() {
     'Custom System Architecture',
   ];
 
-  // Dual Dispatch Action: Submits to Backend Database + Email Notification & Opens WhatsApp
+  // Dual Dispatch Action: Sends to Backend API when configured, and always opens WhatsApp draft
   const handleDualSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -120,33 +121,45 @@ export default function EditorialFooter() {
     const topic = projectTopic;
     const details = clientMessage.trim() || 'I would like to discuss a project with you.';
 
-    // 1. Submit to Backend API (Database persist + Nodemailer dual notification & auto-reply)
-    try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          topic,
-          message: details,
-        }),
-      });
-    } catch (apiErr) {
-      console.warn('[Contact] Backend dispatch fallback:', apiErr);
+    const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    let backendSaved = false;
+
+    if (apiBase || isLocalHost) {
+      try {
+        const res = await fetch(`${apiBase}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message: details,
+          }),
+        });
+        backendSaved = res.ok;
+      } catch {
+        backendSaved = false;
+      }
     }
 
-    // 2. Build WhatsApp message text
     const waText = encodeURIComponent(
       `Hello Sahadat vai!\n\nMy Name: ${name}${email ? `\nEmail: ${email}` : ''}\nProject Type: ${topic}\n\nProject Details:\n${details}\n\nLooking forward to hearing from you!`
     );
     const targetWhatsAppUrl = `https://wa.me/8801944576159?text=${waText}`;
 
-    trackEvent('Dual Inquiry Sent', { name, topic, email });
+    trackEvent('Inquiry Dispatched', { name, topic, email, backendSaved });
 
-    // Open WhatsApp in primary new window
     window.open(targetWhatsAppUrl, '_blank', 'noopener,noreferrer');
 
+    setStatusMessage(
+      backendSaved
+        ? 'Inquiry saved and WhatsApp draft opened!'
+        : 'WhatsApp inquiry draft opened! You can also email directly below.'
+    );
     setIsSubmitting(false);
     setSentSuccess(true);
     setTimeout(() => setSentSuccess(false), 7000);
@@ -351,18 +364,18 @@ export default function EditorialFooter() {
                       showArrow={true}
                       className="w-full justify-center !py-3 !text-xs sm:!text-sm uppercase tracking-wider"
                     >
-                      {isSubmitting ? 'DISPATCHING...' : 'DISPATCH TO WHATSAPP & EMAIL'}
+                      {isSubmitting ? 'DISPATCHING...' : 'SEND VIA WHATSAPP'}
                     </GemActionButton>
                     
                     {sentSuccess && (
                       <div className="w-full mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono text-center flex items-center justify-center gap-2 animate-fadeIn">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                        <span>Inquiry logged to database & dispatches queued! Connecting to WhatsApp...</span>
+                        <span>{statusMessage}</span>
                       </div>
                     )}
 
                     <p className="text-[10px] font-mono text-zinc-500 text-center mt-3">
-                      Secured by Portfolio Backend API • Syncs to sahadat.info01@gmail.com
+                      Direct inquiry via WhatsApp &amp; Gmail ({personal.email || 'sahadat.info01@gmail.com'})
                     </p>
                   </div>
                 </div>

@@ -21,15 +21,34 @@ connectDB();
 
 // Security Middlewares
 app.use(helmet());
+const allowedOrigins = new Set(
+  [
+    CLIENT_URL,
+    ...(process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+  ].filter(Boolean)
+);
+const isProd = process.env.NODE_ENV === 'production';
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow localhost, local tunnels, or direct requests
-      if (!origin || origin.includes('localhost') || origin.includes('trycloudflare.com') || origin === CLIENT_URL) {
+      // Allow same-origin / server-to-server requests with no Origin header
+      if (!origin) {
         callback(null, true);
-      } else {
-        callback(null, true); // Permissive in development
+        return;
       }
+      if (allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+      if (!isProd && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error(`CORS origin denied: ${origin}`));
     },
     credentials: true,
   })

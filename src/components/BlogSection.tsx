@@ -1,6 +1,5 @@
 import React from 'react';
-import { Clock, ArrowRight } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { Clock } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 export default function BlogSection() {
