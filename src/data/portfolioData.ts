@@ -24,7 +24,7 @@ export const portfolioData = {
     facebook: "https://facebook.com/stl.sahadat",
     twitter: "https://x.com/stl_sahadat",
     instagram: "https://www.instagram.com/stlsahadat/?hl=en",
-    youtube: "https://www.youtube.com/@SahadatAutomation0",
+    youtube: "https://www.youtube.com/@SahadatAutomation",
     telegram: "https://t.me/stl_sahadat",
   },
 

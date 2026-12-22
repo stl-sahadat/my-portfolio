@@ -109,7 +109,7 @@ export default function AdminDashboard() {
     facebook: data.personal?.facebook || 'https://facebook.com/stl.sahadat',
     twitter: data.personal?.twitter || 'https://x.com/stl_sahadat',
     instagram: data.personal?.instagram || 'https://www.instagram.com/stlsahadat/?hl=en',
-    youtube: data.personal?.youtube || 'https://www.youtube.com/@SahadatAutomation0',
+    youtube: data.personal?.youtube || 'https://www.youtube.com/@SahadatAutomation',
     telegram: data.personal?.telegram || 'https://t.me/stl_sahadat',
     rolesString: Array.isArray(data.personal?.roles)
       ? data.personal.roles.join(', ')
@@ -146,7 +146,7 @@ export default function AdminDashboard() {
       facebook: data.personal?.facebook || 'https://facebook.com/stl.sahadat',
       twitter: data.personal?.twitter || 'https://x.com/stl_sahadat',
       instagram: data.personal?.instagram || 'https://www.instagram.com/stlsahadat/?hl=en',
-      youtube: data.personal?.youtube || 'https://www.youtube.com/@SahadatAutomation0',
+      youtube: data.personal?.youtube || 'https://www.youtube.com/@SahadatAutomation',
       telegram: data.personal?.telegram || 'https://t.me/stl_sahadat',
       rolesString: Array.isArray(data.personal?.roles)
         ? data.personal.roles.join(', ')

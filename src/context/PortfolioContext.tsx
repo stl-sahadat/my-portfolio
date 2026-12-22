@@ -71,6 +71,9 @@ export function PortfolioProvider({ children }) {
             ...(parsed.personal || {}),
             avatarImage: migrateAssetPath(parsed.personal?.avatarImage, initialPortfolioData.personal.avatarImage),
             portraitImage: migrateAssetPath(parsed.personal?.portraitImage, initialPortfolioData.personal.portraitImage),
+            youtube: (parsed.personal?.youtube && !parsed.personal.youtube.includes('@SahadatAutomation0'))
+              ? parsed.personal.youtube
+              : initialPortfolioData.personal.youtube,
             location: (parsed.personal?.location && !parsed.personal.location.includes('Dhaka'))
               ? parsed.personal.location
               : initialPortfolioData.personal.location,
