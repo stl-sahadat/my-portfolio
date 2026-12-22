@@ -314,7 +314,7 @@ export default function AgencyHero() {
             </div>
 
             {/* 5. Cursive Accent Subtitle */}
-            <div className="mb-5 animate-in fade-in duration-700 delay-250">
+            <div className="mb-5 animate-in fade-in duration-700 delay-[250ms]">
               <span className="font-script text-3xl sm:text-4xl 2xl:text-5xl text-zinc-400 dark:text-zinc-400 light:text-zinc-600 inline-block transform -rotate-1">
                 Built for Scale & Precision.
               </span>

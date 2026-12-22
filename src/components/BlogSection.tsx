@@ -68,7 +68,7 @@ export default function BlogSection() {
               className="h-full"
             >
               <div
-                className="p-7 sm:p-8 rounded-3xl border border-white/12 dark:border-white/12 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white flex flex-col justify-between hover:border-crimson/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 h-full"
+                className="p-7 sm:p-8 rounded-3xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white flex flex-col justify-between hover:border-crimson/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 h-full"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">

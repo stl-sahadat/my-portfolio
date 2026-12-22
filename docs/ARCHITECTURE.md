@@ -1,17 +1,19 @@
-# System Architecture — Md. Sahadat Hossain — Full-Stack 3D Portfolio
+# System Architecture — Md Sahadat Hossain 3D Portfolio
 
 ## 1. Technology Stack
-* React + Vite + Tailwind CSS
+* React 18 + Vite 6 + Tailwind CSS 3 + TypeScript 5.7
 * Three.js (`three`)
-* Express + TypeScript (`server/`)
-* Vercel (`vercel.json`)
+* Optional Express + TypeScript backend (`server/`) with MongoDB + JWT + Nodemailer
+* Static deployment on GitHub Pages (`gh-pages` branch via `npm run deploy`), with optional Vercel compatibility (`vercel.json` + conditional Vite `base`)
 
 ---
 
-## 2. Core Components
-* Interactive Three.js 3D visual elements integrated with React.
-* Dedicated Express backend in `server/` for dynamic portfolio data and contact handling.
-* Multi-page client routing (`src/pages/`) and context state (`src/context/`).
+## 2. Core Architecture
+* Single-page interactive portfolio (`src/pages/HomePage.tsx`) featuring Hero, About, Projects (Websites / Apps / Automations), Skills, Experience, Blog, and Contact/Footer.
+* Lazy-loaded Admin Console (`src/components/admin/AdminDashboard.tsx`) secured strictly via backend `/api/auth/login` when `VITE_API_URL` is configured (no hardcoded credentials).
+* Optimized WebP portrait assets in `public/` (~180 KB total).
+* Honest contact dispatch (`src/components/EditorialFooter.tsx`): posts to `/api/contact` only when backend API is configured, otherwise opens WhatsApp & Gmail directly.
+* Custom confirmation dialog (`src/components/ConfirmActionModal.tsx`) replacing native `alert()` and `window.confirm()`.
 
 ---
 
@@ -27,30 +29,9 @@ my-portfolio/
 |-- MY PHOTOS/
 |   |-- My Photo.png
 |-- public/
-|   |-- ai_portal_stage_backdrop.png
-|   |-- ai_portal_upscaled.png
-|   |-- ai-power-stack-ref.png
-|   |-- cyber-processor-full.jpg
-|   |-- fishbowl-cutout.png
-|   |-- fishbowl-stage.jpg
-|   |-- github-3d-glass-badge.png
-|   |-- github-3d-glass-cutout.png
-|   |-- github-3d-glass-tight.png
-|   |-- github-3d-glass.png
-|   |-- hero-studio-bg.jpg
-|   |-- myphoto-clean.png
-|   |-- myphoto-nobg.png
-|   |-- myphoto.jpg
-|   |-- myphoto.png
-|   |-- myvideo1.mp4
-|   |-- myvideo2.mp4
-|   |-- portal_center_left.png
-|   |-- portal_cluster_crop.png
+|   |-- myphoto-clean.webp
 |   |-- sahadat-avatar.jpg
-|   |-- sahadat-new-original.jpg
-|   |-- sahadat-portrait-cutout.png
-|   |-- sahadat-portrait-full.png
-|   |-- sahadat-profile.jpg
+|   |-- sahadat-portrait-full.webp
 |-- scripts/
 |   |-- deploy.js
 |-- server/
@@ -68,48 +49,34 @@ my-portfolio/
 |   |-- tsconfig.json
 |-- src/
 |   |-- components/
-|   |   |-- admin/
+|   |   |-- admin/AdminDashboard.tsx
 |   |   |-- AboutSection.tsx
 |   |   |-- AgencyHero.tsx
 |   |   |-- AgencyNavbar.tsx
-|   |   |-- AIAutomationNexusShowcase.tsx
-|   |   |-- AIAutomationPortalShowcase.tsx
 |   |   |-- AnimatedMetricCard.tsx
 |   |   |-- BlogSection.tsx
+|   |   |-- ConfirmActionModal.tsx
 |   |   |-- CurvedCylinderShowcase.tsx
 |   |   |-- CyberTechPill.tsx
 |   |   |-- EditorialFooter.tsx
 |   |   |-- ExperienceSection.tsx
 |   |   |-- FanningCardsShowcase.tsx
-|   |   |-- FishbowlAutomationsShowcase.tsx
 |   |   |-- GemActionButton.tsx
 |   |   |-- LaserBadge.tsx
 |   |   |-- MouseSpotlight.tsx
-|   |   |-- N8nAutomationBackground.tsx
 |   |   |-- ScrollReveal.tsx
 |   |   |-- SelectedProjects.tsx
 |   |   |-- SkillsSection.tsx
 |   |   |-- SpiderCursorCanvas.tsx
-|   |   |-- StackedCapsuleAutomationsShowcase.tsx
-|   |   |-- ThemeToggle3D.tsx
 |   |   |-- VerticalCurvedCardsShowcase.tsx
-|   |-- context/
-|   |   |-- PortfolioContext.tsx
-|   |-- data/
-|   |   |-- portfolioData.ts
-|   |-- pages/
-|   |   |-- AboutPage.tsx
-|   |   |-- BlogPage.tsx
-|   |   |-- ContactPage.tsx
-|   |   |-- ExperiencePage.tsx
-|   |   |-- HomePage.tsx
-|   |   |-- ProjectsPage.tsx
-|   |   |-- SkillsPage.tsx
-|   |-- utils/
-|   |   |-- assetUrl.ts
+|   |-- context/PortfolioContext.tsx
+|   |-- data/portfolioData.ts
+|   |-- pages/HomePage.tsx
+|   |-- utils/assetUrl.ts
 |   |-- App.tsx
 |   |-- index.css
 |   |-- main.tsx
+|   |-- vite-env.d.ts
 |-- .gitignore
 |-- index.html
 |-- package-lock.json

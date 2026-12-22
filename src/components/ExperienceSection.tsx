@@ -135,7 +135,7 @@ export default function ExperienceSection() {
                 <div
                   onMouseEnter={() => setActiveCard(item.id)}
                   onMouseLeave={() => setActiveCard(null)}
-                  className={`group relative p-8 sm:p-10 rounded-3xl border border-white/10 dark:border-white/10 light:border-black/12 bg-[#080811]/90 dark:bg-[#080811]/90 light:bg-white transition-all duration-500 ease-out flex flex-col justify-between h-full backdrop-blur-2xl shadow-2xl hover:shadow-[0_24px_60px_rgba(0,0,0,0.7)] hover:-translate-y-2 ${item.glowBorder}`}
+                  className={`group relative p-8 sm:p-10 rounded-3xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#080811]/90 dark:bg-[#080811]/90 light:bg-white transition-all duration-500 ease-out flex flex-col justify-between h-full backdrop-blur-2xl shadow-2xl hover:shadow-[0_24px_60px_rgba(0,0,0,0.7)] hover:-translate-y-2 ${item.glowBorder}`}
                 >
                   {/* Subtle dynamic glass glow */}
                   <div

@@ -21,7 +21,7 @@ import ScrollReveal from './ScrollReveal';
 import GemActionButton from './GemActionButton';
 import LaserBadge from './LaserBadge';
 
-// 3D Skeuomorphic App Icon Squircle (Exact match with user reference media_1791509673584_c0b5b898.png & media_1791509675345_391c215f.png)
+// 3D Tactile App Icon Squircle
 function VisionOS3DAppIcon({
   icon: Icon,
   variant = 'emerald',
@@ -33,21 +33,21 @@ function VisionOS3DAppIcon({
     emerald: {
       glow: 'rgba(16, 185, 129, 0.45)',
       rimBorder: 'border-emerald-500/40',
-      innerGlow: 'bg-emerald-500/12',
+      innerGlow: 'bg-emerald-500/15',
       iconColor: 'text-emerald-400',
       iconShadow: 'drop-shadow(0 2px 4px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(16,185,129,0.7))',
     },
     crimson: {
       glow: 'rgba(239, 35, 60, 0.45)',
       rimBorder: 'border-red-500/40',
-      innerGlow: 'bg-red-500/12',
+      innerGlow: 'bg-red-500/15',
       iconColor: 'text-rose-400',
       iconShadow: 'drop-shadow(0 2px 4px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(239,35,60,0.7))',
     },
     amber: {
       glow: 'rgba(245, 158, 11, 0.45)',
       rimBorder: 'border-amber-500/40',
-      innerGlow: 'bg-amber-500/12',
+      innerGlow: 'bg-amber-500/15',
       iconColor: 'text-amber-400',
       iconShadow: 'drop-shadow(0 2px 4px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(245,158,11,0.7))',
     },
@@ -65,7 +65,7 @@ function VisionOS3DAppIcon({
 
       {/* 3D Tactile Squircle Body Tile */}
       <div
-        className={`relative w-12 h-12 sm:w-13 sm:h-13 rounded-2xl transition-all duration-400 group-hover:scale-108 group-hover:-translate-y-0.5 border border-white/20 dark:border-white/20 light:border-black/10 ${cfg.rimBorder} shadow-[0_10px_22px_rgba(0,0,0,0.85),_inset_0_1.5px_2px_rgba(255,255,255,0.45),_inset_0_-2px_4px_rgba(0,0,0,0.75)] light:shadow-[0_8px_18px_rgba(0,0,0,0.1),_inset_0_1.5px_2px_rgba(255,255,255,0.9),_inset_0_-1px_2px_rgba(0,0,0,0.06)] overflow-hidden`}
+        className={`relative w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-2xl transition-all duration-[400ms] group-hover:scale-[1.08] group-hover:-translate-y-0.5 border border-white/20 dark:border-white/20 light:border-black/10 ${cfg.rimBorder} shadow-[0_10px_22px_rgba(0,0,0,0.85),_inset_0_1.5px_2px_rgba(255,255,255,0.45),_inset_0_-2px_4px_rgba(0,0,0,0.75)] light:shadow-[0_8px_18px_rgba(0,0,0,0.1),_inset_0_1.5px_2px_rgba(255,255,255,0.9),_inset_0_-1px_2px_rgba(0,0,0,0.06)] overflow-hidden`}
         style={{
           background: 'linear-gradient(180deg, #252632 0%, #171822 45%, #0c0d13 100%)',
         }}
@@ -212,7 +212,7 @@ export default function EditorialFooter() {
                   href={whatsappDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-5 sm:p-6 rounded-2xl border border-white/12 dark:border-white/12 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white hover:border-emerald-500/50 transition-all duration-300 flex items-center justify-between"
+                  className="group p-5 sm:p-6 rounded-2xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white hover:border-emerald-500/50 transition-all duration-300 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
                     <VisionOS3DAppIcon icon={MessageCircle} variant="emerald" />
@@ -233,7 +233,7 @@ export default function EditorialFooter() {
                   href={gmailDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-5 sm:p-6 rounded-2xl border border-white/12 dark:border-white/12 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white hover:border-crimson/50 transition-all duration-300 flex items-center justify-between"
+                  className="group p-5 sm:p-6 rounded-2xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white hover:border-crimson/50 transition-all duration-300 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
                     <VisionOS3DAppIcon icon={Mail} variant="crimson" />
@@ -250,7 +250,7 @@ export default function EditorialFooter() {
                 </a>
 
                 {/* Location & Remote Availability */}
-                <div className="p-5 sm:p-6 rounded-2xl border border-white/12 dark:border-white/12 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white flex items-center justify-between">
+                <div className="p-5 sm:p-6 rounded-2xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#0b0b12]/90 dark:bg-[#0b0b12]/90 light:bg-white flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <VisionOS3DAppIcon icon={MapPin} variant="amber" />
                     <div>
@@ -282,7 +282,7 @@ export default function EditorialFooter() {
             <ScrollReveal animation="fade-up" delay={150} duration={700} className="h-full">
               <form
                 onSubmit={handleDualSubmit}
-                className="p-6 sm:p-7 rounded-3xl border border-white/12 dark:border-white/12 light:border-black/15 bg-[#090912]/95 dark:bg-[#090912]/95 light:bg-white/95 backdrop-blur-2xl shadow-2xl light:shadow-xl light:shadow-slate-200/50 relative overflow-hidden group h-full flex flex-col justify-between"
+                className="p-6 sm:p-7 rounded-3xl border border-white/10 dark:border-white/10 light:border-black/15 bg-[#090912]/95 dark:bg-[#090912]/95 light:bg-white/95 backdrop-blur-2xl shadow-2xl light:shadow-xl light:shadow-slate-200/50 relative overflow-hidden group h-full flex flex-col justify-between"
               >
                 {/* Subtle Glow */}
                 <div className="absolute -top-16 -right-16 w-36 h-36 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -385,7 +385,7 @@ export default function EditorialFooter() {
 
         </div>
 
-        {/* BOTTOM SECTION: CYBER SOCIAL NODES RAIL (Exact request from user screenshot media_1791165255511.png) */}
+        {/* Social Nodes Rail */}
         <ScrollReveal animation="fade-up" duration={700}>
           <div className="pt-12 border-t border-white/10 dark:border-white/10 light:border-black/10">
           

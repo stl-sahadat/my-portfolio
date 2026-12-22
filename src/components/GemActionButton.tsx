@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
  * 1. 3D Metallic Diamond Gem Icon
  * Signature crystal gem strictly for "Let's Talk" CTA
  */
-export function Diamond3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function Diamond3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Diamond Cyan/Violet Glow */}
@@ -13,7 +13,7 @@ export function Diamond3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
 
       <svg
         viewBox="0 0 24 24"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(56,189,248,0.85)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(56,189,248,0.85)]`}
       >
         <defs>
           <linearGradient id="gemCrown" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -94,7 +94,7 @@ export function Diamond3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
  * 2. 3D Holographic Globe & Radar Pulse Icon
  * Specifically designed for "Visit Live Demo"
  */
-export function LiveDemo3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function LiveDemo3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Emerald/Cyan Live Pulse Glow */}
@@ -103,7 +103,7 @@ export function LiveDemo3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:rotate-12 drop-shadow-[0_0_8px_rgba(52,211,153,0.85)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:rotate-12 drop-shadow-[0_0_8px_rgba(52,211,153,0.85)]`}
       >
         <defs>
           <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -139,7 +139,7 @@ export function LiveDemo3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
  * 3. 3D Metallic GitHub Octocat Silhouette Icon
  * Specifically designed for "GITHUB REPO"
  */
-export function Github3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function Github3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Silver/Violet Aura */}
@@ -148,7 +148,7 @@ export function Github3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:-rotate-6 drop-shadow-[0_0_8px_rgba(192,132,252,0.7)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:-rotate-6 drop-shadow-[0_0_8px_rgba(192,132,252,0.7)]`}
       >
         <defs>
           <linearGradient id="githubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -172,7 +172,7 @@ export function Github3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
  * 4. 3D Isometric Architectural Layers Stack Icon
  * Specifically designed for "VIEW MY WORK"
  */
-export function Work3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function Work3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Crimson / Red Laser Flare */}
@@ -181,7 +181,7 @@ export function Work3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(239,35,60,0.85)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(239,35,60,0.85)]`}
       >
         <defs>
           <linearGradient id="workTop" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -215,7 +215,7 @@ export function Work3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
  * 5. 3D WhatsApp Messenger Icon
  * Specifically designed for "SEND DIRECT INQUIRY ON WHATSAPP"
  */
-export function WhatsApp3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function WhatsApp3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Emerald Neon Glow */}
@@ -224,7 +224,7 @@ export function WhatsApp3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:-rotate-6 drop-shadow-[0_0_8px_rgba(37,211,102,0.9)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:-rotate-6 drop-shadow-[0_0_8px_rgba(37,211,102,0.9)]`}
       >
         <defs>
           <linearGradient id="waGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -259,7 +259,7 @@ export function WhatsApp3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
  * 6. 3D LinkedIn Emblem Icon
  * Specifically designed for "CONNECT ON LINKEDIN"
  */
-export function LinkedIn3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
+export function LinkedIn3DIcon({ className = "w-5 h-5 sm:w-[22px] sm:h-[22px]" }) {
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
       {/* Ambient Sapphire / Blue Glow */}
@@ -268,7 +268,7 @@ export function LinkedIn3DIcon({ className = "w-5 h-5 sm:w-5.5 sm:h-5.5" }) {
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(59,130,246,0.85)]`}
+        className={`${className} relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(59,130,246,0.85)]`}
       >
         <defs>
           <linearGradient id="liGrad" x1="0%" y1="0%" x2="100%" y2="100%">

@@ -268,7 +268,7 @@ export const portfolioData = {
       ],
       demoUrl: "https://github.com/stl-sahadat",
       githubUrl: "https://github.com/stl-sahadat",
-      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
     },
     {
       id: "16",

@@ -966,6 +966,7 @@ function CurvedCylinderWebGL({
         dom.removeEventListener('mousedown', handlePointerDown);
         window.removeEventListener('mousemove', handlePointerMove);
         window.removeEventListener('mouseup', handlePointerUp);
+        dom.removeEventListener('mouseleave', handlePointerUp);
         dom.removeEventListener('wheel', handleWheel);
         dom.removeEventListener('click', handleClick);
         dom.removeEventListener('touchstart', handlePointerDown);

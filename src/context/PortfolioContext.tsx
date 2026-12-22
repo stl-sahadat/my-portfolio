@@ -54,6 +54,14 @@ export function PortfolioProvider({ children }) {
           };
         });
 
+        const migrateAssetPath = (val: unknown, fallback: string) => {
+          if (typeof val !== 'string' || !val) return fallback;
+          if (val === '/sahadat-portrait-full.png') return '/sahadat-portrait-full.webp';
+          if (val === '/myphoto-clean.png' || val === '/myphoto-nobg.png') return '/myphoto-clean.webp';
+          if (val === '/sahadat-profile.jpg' || val === '/myphoto.jpg') return '/sahadat-avatar.jpg';
+          return val;
+        };
+
         return {
           ...initialPortfolioData,
           ...parsed,
@@ -61,6 +69,8 @@ export function PortfolioProvider({ children }) {
           personal: {
             ...initialPortfolioData.personal,
             ...(parsed.personal || {}),
+            avatarImage: migrateAssetPath(parsed.personal?.avatarImage, initialPortfolioData.personal.avatarImage),
+            portraitImage: migrateAssetPath(parsed.personal?.portraitImage, initialPortfolioData.personal.portraitImage),
             location: (parsed.personal?.location && !parsed.personal.location.includes('Dhaka'))
               ? parsed.personal.location
               : initialPortfolioData.personal.location,

@@ -374,7 +374,7 @@ export default function SelectedProjects({
           {/* ============================================================== */}
           {/* RIGHT COLUMN: SLENDER COMPACT DETAILS (NO BOX, NO BLUR)        */}
           {/* ============================================================== */}
-          <div className={activeCategory === 'automations' ? "lg:col-span-5 flex flex-col justify-center space-y-3 px-2 sm:px-3 py-2 relative bg-transparent border-none shadow-none max-w-[420px] ml-auto" : "lg:col-span-5 flex flex-col justify-center space-y-4 px-2 sm:px-4 py-2 relative bg-transparent border-none shadow-none lg:-translate-y-4"}>
+          <div className={activeCategory === 'automations' ? "lg:col-span-5 flex flex-col justify-center space-y-3 px-2 sm:px-3 py-2 relative bg-transparent border-none shadow-none max-w-[420px] mx-auto lg:ml-auto lg:mr-0" : "lg:col-span-5 flex flex-col justify-center space-y-4 px-2 sm:px-4 py-2 relative bg-transparent border-none shadow-none lg:-translate-y-4"}>
             
             {/* Header: Left Project Counter & Right Glowing Capsule Pill at the Corner */}
             <div className="flex items-center justify-between gap-3 pb-2 border-b border-white/10">
@@ -388,7 +388,7 @@ export default function SelectedProjects({
               {/* Glowing Pill Capsule at the corner with Crimson Theme & Scroll Lock */}
               <div
                 ref={capsuleRef}
-                className="relative flex items-center h-8 sm:h-8.5 max-w-[140px] sm:max-w-[175px] rounded-full border border-crimson/40 hover:border-crimson bg-[#07070d]/90 shadow-[0_0_10px_rgba(239,35,60,0.25)] transition-all duration-300 px-1.5 group/pill"
+                className="relative flex items-center h-8 sm:h-[34px] max-w-[140px] sm:max-w-[175px] rounded-full border border-crimson/40 hover:border-crimson bg-[#07070d]/90 shadow-[0_0_10px_rgba(239,35,60,0.25)] transition-all duration-300 px-1.5 group/pill"
                 title="Scroll wheel to browse numbers // Click any number to jump to project"
               >
                 {/* Inner Horizontal Scroll with Mouse Wheel & Touch swipe */}

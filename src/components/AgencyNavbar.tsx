@@ -13,7 +13,7 @@ function Diamond3DIcon() {
 
       <svg
         viewBox="0 0 24 24"
-        className="w-5 h-5 sm:w-5.5 sm:h-5.5 relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-120 group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(56,189,248,0.85)]"
+        className="w-5 h-5 sm:w-[22px] sm:h-[22px] relative z-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.2] group-hover:rotate-6 drop-shadow-[0_0_8px_rgba(56,189,248,0.85)]"
       >
         <defs>
           {/* Top Crown Facet: Pure Diamond White to Crystal Ice */}
@@ -289,7 +289,7 @@ export default function AgencyNavbar() {
           {/* RIGHT: 3D Gem "Let's Talk" CTA */}
           <div className="flex items-center gap-2.5 sm:gap-3.5">
 
-            {/* 3D GEM "LET'S TALK" BUTTON (Matching media_1791171654132.png with hover shimmer & sparkle animation) */}
+            {/* 3D Gem Let's Talk Button */}
             <a
               href="https://wa.me/8801944576159?text=Hi%20Sahadat%20vai%2C%20I%20would%20like%20to%20discuss%20an%20AI%20architecture%20project."
               target="_blank"

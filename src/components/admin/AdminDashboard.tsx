@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { withBase } from '../../utils/assetUrl';
 import ConfirmActionModal from '../ConfirmActionModal';
@@ -135,6 +135,24 @@ export default function AdminDashboard() {
   };
 
   const [projectsList, setProjectsList] = useState(() => data.projects || []);
+
+  // Keep local editor forms synced when master data resets/changes
+  useEffect(() => {
+    setProjectsList(data.projects || []);
+    setPersonalForm({
+      ...data.personal,
+      avatarImage: data.personal?.avatarImage || '/sahadat-avatar.jpg',
+      portraitImage: data.personal?.portraitImage || '/sahadat-portrait-full.webp',
+      facebook: data.personal?.facebook || 'https://facebook.com/stl.sahadat',
+      twitter: data.personal?.twitter || 'https://x.com/stl_sahadat',
+      instagram: data.personal?.instagram || 'https://www.instagram.com/stlsahadat/?hl=en',
+      youtube: data.personal?.youtube || 'https://www.youtube.com/@SahadatAutomation0',
+      telegram: data.personal?.telegram || 'https://t.me/stl_sahadat',
+      rolesString: Array.isArray(data.personal?.roles)
+        ? data.personal.roles.join(', ')
+        : 'AI Agent Architect, Autonomous Systems Engineer, Full-Stack AI Developer, Enterprise Prompt Engineer, Multi-Agent Orchestrator',
+    });
+  }, [data]);
 
   const [editingProjectIdx, setEditingProjectIdx] = useState(null);
   const [newProject, setNewProject] = useState({
@@ -1026,10 +1044,11 @@ export default function AdminDashboard() {
                         <a
                           href={proj.demoUrl}
                           target="_blank"
-                          rel="noreferrer"
-                          className="px-3 py-1 rounded-lg border border-white/15 text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-white/15 text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10"
                         >
-                          Demo ↗
+                          <span>Demo</span>
+                          <ExternalLink size={11} />
                         </a>
                       )}
                       <button
